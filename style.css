@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  line-height: 1.65;
+  background: #f6f7f2;
+  color: #1c2725;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #154f47; text-underline-offset: .22em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #963f09; outline-offset: 4px; }
+.wrap { width: min(960px, calc(100% - 2 * clamp(1rem, 5vw, 2rem))); margin-inline: auto; }
+header { border-bottom: 1px solid #d4dcd5; }
+nav { display: flex; justify-content: space-between; padding-block: 1rem; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.brand { text-decoration: none; font-weight: 800; }
+.hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; padding: clamp(1.25rem, 6vw, 4rem); margin-top: clamp(1.25rem, 4vw, 3rem); border-radius: 24px; background: #153b36; color: #f1f8f3; }
+.hero a { color: inherit; }
+.hero p { margin-block: .65rem 0; }
+.platform { color: #bee6d8; font-size: .9rem; font-weight: 700; }
+h1 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1; letter-spacing: -.06em; margin: .28em 0; }
+h2 { margin: 0 0 .8em; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+h3 { margin: 0; font-size: 1.13rem; }
+.download { align-self: center; padding: 1.15rem; border: 1px solid #5f8880; border-radius: 16px; }
+.download p { color: #d0e4dd; font-size: .87rem; }
+.download > a:last-child { display: inline-block; margin-top: .65rem; font-size: .9rem; }
+.download .button { display: inline-block; padding: .65rem 1rem; border-radius: 9px; background: #d1f4a1; color: #1b3523; font-weight: 800; text-decoration: none; }
+.download .button:hover { background: #ebffce; }
+section + section { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.steps { margin: 0; padding-left: 2.3rem; background: #fff; border: 1px solid #d4dcd5; border-radius: 16px; }
+.steps li { padding: 1rem 1rem 1rem .3rem; }
+.steps li + li { border-top: 1px solid #d4dcd5; }
+.steps li::marker { color: #154f47; font-weight: 800; }
+.steps p { margin: .45rem 0 0; }
+dt { font-weight: 750; }
+dd { margin: .25rem 0 1rem; }
+code { background: #e9efea; padding: .12em .3em; border-radius: 4px; overflow-wrap: anywhere; }
+pre { overflow: auto; padding: 1rem; background: #e9efea; border-radius: 9px; }
+pre code { padding: 0; }
+summary { cursor: pointer; color: #154f47; }
+footer { border-top: 1px solid #d4dcd5; padding-block: 1.2rem; margin-top: 3rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+@media (max-width: 660px) {
+  .hero { grid-template-columns: 1fr; gap: 1.25rem; }
+}

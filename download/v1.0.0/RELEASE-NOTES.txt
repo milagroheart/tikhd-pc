@@ -1,0 +1,17 @@
+TikHD PC 1.0.0 · Windows 10/11 x64
+
+한국어
+- 앱 제목과 결과 보고서에 플랫폼과 무관한 문구를 사용합니다.
+- 기본 출력 이름에 PC 날짜와 시간을 붙입니다. 예: 영상-261211-180103.mp4.
+- 앱에서 선택한 FFmpeg 경로를 저장하고 다음 실행 때 불러옵니다.
+- Full HD 이하의 비분할 MP4는 AAC 오디오 트랙이 하나일 때 재인코딩 없이 패치합니다. 정상 비교본은 원본과 같습니다.
+- Full HD 초과 영상은 H.264 60fps로 변환합니다. 이 경로에서 HDR10·HLG는 BT.709 SDR로 톤 매핑됩니다.
+- 한국어 사용법 https://milagroheart.github.io/tikhd-pc/#usage
+
+English
+- The app heading and output report use platform-neutral wording.
+- Default output names now include the PC's local date and time, for example video-261211-180103.mp4.
+- The app saves the selected FFmpeg path and restores it on the next launch.
+- Non-fragmented MP4 files at or below Full HD with one AAC track are patched without re-encoding. The unpatched copy is identical to the source.
+- Videos above Full HD are converted to H.264 at 60 fps. On this path, HDR10 and HLG are tone mapped to BT.709 SDR.
+- English user guide https://milagroheart.github.io/tikhd-pc/en/#usage

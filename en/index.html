@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download TikHD PC for Windows and learn how to install FFmpeg.">
+  <title>TikHD PC · Download and setup</title>
+  <link rel="alternate" hreflang="ko" href="../">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Page navigation">
+      <a class="brand" href="./">TikHD PC</a>
+      <div class="nav-links">
+        <a href="#install">Setup</a>
+        <a href="#usage">How to use</a>
+        <a href="../" lang="ko" hreflang="ko">한국어</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="platform">Windows 10 / 11 · x64</p>
+        <h1 id="title">TikHD PC</h1>
+        <p>Patch MP4 files at or below Full HD without re-encoding. Videos above Full HD are converted to H.264 MP4 at 60 fps.</p>
+      </div>
+      <div class="download">
+        <a class="button" href="../download/v1.0.0/TikHD-PC-1.0.0-win-x64.exe" download>Download Windows EXE</a>
+        <p>Free · v1.0.0 · Requires FFmpeg</p>
+        <a href="../download/v1.0.0/SHA256.txt">SHA-256</a>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Setup</h2>
+      <ol class="steps">
+        <li>
+          <h3>Install FFmpeg</h3>
+          <p>Choose a Windows x64 build with <code>libx264</code> and <code>libzimg</code>, such as Gyan’s <code>ffmpeg-release-essentials.zip</code>. Extract it and locate <code>bin\ffmpeg.exe</code>.</p>
+          <p><a href="https://ffmpeg.org/download.html#build-windows">Official FFmpeg download guide</a></p>
+        </li>
+        <li>
+          <h3>Run TikHD PC</h3>
+          <p>Place the EXE in a folder you can write to and double-click it. Next to <strong>FFmpeg</strong>, click <strong>Browse</strong> and select your <code>ffmpeg.exe</code>.</p>
+          <p>The app remembers your selected FFmpeg path for next time. To use Windows PATH, add FFmpeg’s <code>bin</code> folder to your user Path, clear the FFmpeg field, then close the app or start processing.</p>
+          <p>Choose <strong>English</strong> or <strong>한국어</strong> in the app’s lower-left corner.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">How to use TikHD PC</h2>
+      <ol class="steps">
+        <li>
+          <h3>Choose a source video</h3>
+          <p>Click <strong>Browse</strong> next to <strong>Source video</strong>. At or below 1920×1080 in landscape or 1080×1920 in portrait, patching requires a non-fragmented MP4 with one AAC track. Larger inputs can be converted from MP4, MOV, MKV, WebM, or AVI, among other formats.</p>
+        </li>
+        <li>
+          <h3>Choose where to save</h3>
+          <p>The default location is the <code>outputs</code> folder next to the EXE. The automatic filename uses your PC’s local date and time when processing starts, for example <code>video-261211-180103.mp4</code>. Click <strong>Browse</strong> next to <strong>Save to</strong> to choose a different folder or filename.</p>
+        </li>
+        <li>
+          <h3>Choose whether to apply the patch</h3>
+          <p>With the default patch setting enabled, the patched file uses the name you chose and the unpatched comparison copy ends in <code>-no-patch.mp4</code>. At or below Full HD, the comparison copy is byte-for-byte identical to the source MP4. Clearing the patch checkbox saves just a copy of the source at those resolutions. Click <strong>Convert and save</strong> when ready.</p>
+        </li>
+        <li>
+          <h3>Check the finished MP4</h3>
+          <p>Play the saved MP4 to check video and sound. If audio drops out when you loop the patched file, use the unpatched copy. The output folder contains a <code>.json</code> report. Re-encoded videos also get an <code>.encode.log</code> file.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="hdr-title">
+      <h2 id="hdr-title">HDR video</h2>
+      <p>Patching MP4 files at or below Full HD preserves HDR and the original frame rate. Above Full HD, TikHD PC tone maps HDR10 (PQ) and HLG to BT.709 SDR during H.264 conversion.</p>
+    </section>
+
+    <section class="troubleshooting" aria-labelledby="trouble-title">
+      <h2 id="trouble-title">Check FFmpeg</h2>
+      <dl>
+        <dt>FFmpeg was not found</dt>
+        <dd>Select <code>ffmpeg.exe</code> in the app or add FFmpeg’s <code>bin</code> folder to your user Path.</dd>
+        <dt>This FFmpeg build has no libx264 encoder</dt>
+        <dd>Use a Windows build that includes <code>libx264</code>.</dd>
+        <dt>FFmpeg is missing filters required for HDR conversion</dt>
+        <dd>Use a build that provides <code>zscale</code>, <code>tonemap</code>, and <code>sidedata</code>.</dd>
+      </dl>
+      <details>
+        <summary>Check in PowerShell</summary>
+        <pre><code>.\TikHD-PC-1.0.0-win-x64.exe --lang en --check-ffmpeg
+.\TikHD-PC-1.0.0-win-x64.exe --lang en --check-hdr --ffmpeg "C:\ffmpeg\bin\ffmpeg.exe"
+Get-FileHash .\TikHD-PC-1.0.0-win-x64.exe -Algorithm SHA256</code></pre>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="../download/v1.0.0/RELEASE-NOTES.txt">Release notes</a>
+      <a href="../download/v1.0.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    </div>
+  </footer>
+</body>
+</html>
