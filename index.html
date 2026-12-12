@@ -27,9 +27,9 @@
         <p>Full HD 이하 MP4는 재인코딩 없이 패치합니다. Full HD를 초과하면 60fps H.264 MP4로 변환합니다.</p>
       </div>
       <div class="download">
-        <a class="button" href="download/v1.0.0/TikHD-PC-1.0.0-win-x64.exe" download>Windows EXE 다운로드</a>
-        <p>무료 · v1.0.0 · FFmpeg 별도 설치</p>
-        <a href="download/v1.0.0/SHA256.txt">SHA-256</a>
+        <a class="button" href="download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Windows EXE 다운로드</a>
+        <p>무료 · v1.0.1 · FFmpeg 별도 설치</p>
+        <a href="download/v1.0.1/SHA256.txt">SHA-256</a>
       </div>
     </section>
 
@@ -38,7 +38,7 @@
       <ol class="steps">
         <li>
           <h3>FFmpeg 설치</h3>
-          <p><code>libx264</code>와 <code>libzimg</code>가 포함된 Windows x64 빌드를 받으세요. Gyan의 <code>ffmpeg-release-essentials.zip</code>을 사용할 수 있습니다. 압축을 풀고 <code>bin\ffmpeg.exe</code>가 들어 있는 폴더를 기억해 두세요.</p>
+          <p><code>libx264</code>, <code>libzimg</code>, <code>libmp3lame</code>을 포함한 Windows x64 FFmpeg 빌드를 받으세요. Gyan의 <code>ffmpeg-release-essentials.zip</code>을 사용할 수 있습니다. 압축을 풀고 <code>bin\ffmpeg.exe</code>가 들어 있는 폴더를 기억해 두세요.</p>
           <p><a href="https://ffmpeg.org/download.html#build-windows">FFmpeg 공식 다운로드 안내</a></p>
         </li>
         <li>
@@ -59,11 +59,12 @@
         </li>
         <li>
           <h3>저장 위치 지정</h3>
-          <p>기본 저장 위치는 EXE 옆 <code>outputs</code> 폴더입니다. 자동 파일 이름에는 시작 시점의 PC 날짜와 시간이 붙습니다. 예를 들어 <code>영상-261211-180103.mp4</code>로 저장됩니다. <strong>저장 위치 → 선택</strong>에서 이름과 폴더를 바꿀 수 있습니다.</p>
+          <p><strong>저장 위치 → 선택</strong>에서 폴더를 고르세요. 기본 위치는 EXE 옆 <code>outputs</code> 폴더이고, 다음 실행에서 마지막 작업의 원본과 저장 폴더를 다시 표시합니다.</p>
         </li>
         <li>
-          <h3>패치 선택 후 변환</h3>
-          <p>기본값대로 패치를 켜 두면 지정한 이름으로 패치본이, 이름 끝에 <code>-no-patch.mp4</code>가 붙은 파일로 정상 비교본이 저장됩니다. Full HD 이하 MP4의 정상 비교본은 원본과 같은 파일이며, 체크를 해제하면 원본 사본 한 개만 저장됩니다. 준비되면 <strong>변환하고 저장</strong>을 누르세요.</p>
+          <h3>출력 옵션 선택 후 저장</h3>
+          <p>패치본은 <code>영상-261211-180103-tickhd.mp4</code>처럼 저장됩니다. <strong>정상 비교 본 저장</strong>을 체크하면 <code>영상-261211-180103.mp4</code>가 함께 생성됩니다. Full HD 이하 MP4의 정상 비교본은 원본과 같습니다.</p>
+          <p><strong>원본 오디오를 트랙별 MP3로 저장</strong>을 체크하면 MP3가 같은 폴더에 저장됩니다. 트랙이 여러 개면 <code>영상-261211-180103-1.mp3</code>, <code>영상-261211-180103-2.mp3</code>처럼 번호가 붙습니다. 준비되면 <strong>변환하고 저장</strong>을 누르세요.</p>
         </li>
         <li>
           <h3>완성된 MP4 확인</h3>
@@ -89,16 +90,16 @@
       </dl>
       <details>
         <summary>PowerShell에서 확인하기</summary>
-        <pre><code>.\TikHD-PC-1.0.0-win-x64.exe --lang ko --check-ffmpeg
-.\TikHD-PC-1.0.0-win-x64.exe --lang ko --check-hdr --ffmpeg "C:\ffmpeg\bin\ffmpeg.exe"
-Get-FileHash .\TikHD-PC-1.0.0-win-x64.exe -Algorithm SHA256</code></pre>
+        <pre><code>&amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -encoders | Select-String 'libx264|libmp3lame'
+&amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -filters | Select-String 'zscale|tonemap|sidedata'
+Get-FileHash .\TikHD-PC-1.0.1-win-x64.exe -Algorithm SHA256</code></pre>
       </details>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a href="download/v1.0.0/RELEASE-NOTES.txt">변경 이력</a>
-      <a href="download/v1.0.0/THIRD-PARTY-NOTICES.txt">오픈소스 고지</a>
+      <a href="download/v1.0.1/RELEASE-NOTES.txt">변경 이력</a>
+      <a href="download/v1.0.1/THIRD-PARTY-NOTICES.txt">오픈소스 고지</a>
     </div>
   </footer>
 </body>

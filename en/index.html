@@ -27,9 +27,9 @@
         <p>Patch MP4 files at or below Full HD without re-encoding. Videos above Full HD are converted to H.264 MP4 at 60 fps.</p>
       </div>
       <div class="download">
-        <a class="button" href="../download/v1.0.0/TikHD-PC-1.0.0-win-x64.exe" download>Download Windows EXE</a>
-        <p>Free · v1.0.0 · Requires FFmpeg</p>
-        <a href="../download/v1.0.0/SHA256.txt">SHA-256</a>
+        <a class="button" href="../download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Download Windows EXE</a>
+        <p>Free · v1.0.1 · Requires FFmpeg</p>
+        <a href="../download/v1.0.1/SHA256.txt">SHA-256</a>
       </div>
     </section>
 
@@ -38,7 +38,7 @@
       <ol class="steps">
         <li>
           <h3>Install FFmpeg</h3>
-          <p>Choose a Windows x64 build with <code>libx264</code> and <code>libzimg</code>, such as Gyan’s <code>ffmpeg-release-essentials.zip</code>. Extract it and locate <code>bin\ffmpeg.exe</code>.</p>
+          <p>Choose a Windows x64 build with <code>libx264</code>, <code>libzimg</code>, and <code>libmp3lame</code>, such as Gyan’s <code>ffmpeg-release-essentials.zip</code>. Extract it and locate <code>bin\ffmpeg.exe</code>.</p>
           <p><a href="https://ffmpeg.org/download.html#build-windows">Official FFmpeg download guide</a></p>
         </li>
         <li>
@@ -59,11 +59,12 @@
         </li>
         <li>
           <h3>Choose where to save</h3>
-          <p>The default location is the <code>outputs</code> folder next to the EXE. The automatic filename uses your PC’s local date and time when processing starts, for example <code>video-261211-180103.mp4</code>. Click <strong>Browse</strong> next to <strong>Save to</strong> to choose a different folder or filename.</p>
+          <p>Click <strong>Browse</strong> next to <strong>Save to</strong> to choose a folder. The default is <code>outputs</code> next to the EXE. The app restores the source and output folder from your last job when you reopen it.</p>
         </li>
         <li>
-          <h3>Choose whether to apply the patch</h3>
-          <p>With the default patch setting enabled, the patched file uses the name you chose and the unpatched comparison copy ends in <code>-no-patch.mp4</code>. At or below Full HD, the comparison copy is byte-for-byte identical to the source MP4. Clearing the patch checkbox saves just a copy of the source at those resolutions. Click <strong>Convert and save</strong> when ready.</p>
+          <h3>Choose the outputs and save</h3>
+          <p>The patched MP4 is saved as <code>video-261211-180103-tickhd.mp4</code>. Select <strong>Save unpatched comparison copy</strong> to also create <code>video-261211-180103.mp4</code>. At or below Full HD, that comparison copy is identical to the source MP4.</p>
+          <p>Select <strong>Save each source audio track as MP3</strong> to save MP3s in the same folder. With multiple tracks, the files are numbered, for example <code>video-261211-180103-1.mp3</code> and <code>video-261211-180103-2.mp3</code>. Click <strong>Convert and save</strong> when ready.</p>
         </li>
         <li>
           <h3>Check the finished MP4</h3>
@@ -89,16 +90,16 @@
       </dl>
       <details>
         <summary>Check in PowerShell</summary>
-        <pre><code>.\TikHD-PC-1.0.0-win-x64.exe --lang en --check-ffmpeg
-.\TikHD-PC-1.0.0-win-x64.exe --lang en --check-hdr --ffmpeg "C:\ffmpeg\bin\ffmpeg.exe"
-Get-FileHash .\TikHD-PC-1.0.0-win-x64.exe -Algorithm SHA256</code></pre>
+        <pre><code>&amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -encoders | Select-String 'libx264|libmp3lame'
+&amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -filters | Select-String 'zscale|tonemap|sidedata'
+Get-FileHash .\TikHD-PC-1.0.1-win-x64.exe -Algorithm SHA256</code></pre>
       </details>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a href="../download/v1.0.0/RELEASE-NOTES.txt">Release notes</a>
-      <a href="../download/v1.0.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+      <a href="../download/v1.0.1/RELEASE-NOTES.txt">Release notes</a>
+      <a href="../download/v1.0.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     </div>
   </footer>
 </body>
