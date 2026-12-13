@@ -7,6 +7,7 @@
   <title>TikHD PC · 다운로드와 설치</title>
   <link rel="alternate" hreflang="en" href="en/">
   <link rel="stylesheet" href="style.css">
+  <script src="download-count.js" defer></script>
 </head>
 <body>
   <header>
@@ -27,8 +28,9 @@
         <p>Full HD 이하 MP4는 재인코딩 없이 패치합니다. Full HD를 초과하면 60fps H.264 MP4로 변환합니다.</p>
       </div>
       <div class="download">
-        <a class="button" href="download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Windows EXE 다운로드</a>
+        <a id="windows-download" class="button" href="download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Windows EXE 다운로드</a>
         <p>무료 · v1.0.1 · FFmpeg 별도 설치</p>
+        <p id="download-count" data-label="다운로드 {count}회" hidden></p>
         <a href="download/v1.0.1/SHA256.txt">SHA-256</a>
       </div>
     </section>

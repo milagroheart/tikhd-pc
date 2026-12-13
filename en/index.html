@@ -7,6 +7,7 @@
   <title>TikHD PC · Download and setup</title>
   <link rel="alternate" hreflang="ko" href="../">
   <link rel="stylesheet" href="../style.css">
+  <script src="../download-count.js" defer></script>
 </head>
 <body>
   <header>
@@ -27,8 +28,9 @@
         <p>Patch MP4 files at or below Full HD without re-encoding. Videos above Full HD are converted to H.264 MP4 at 60 fps.</p>
       </div>
       <div class="download">
-        <a class="button" href="../download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Download Windows EXE</a>
+        <a id="windows-download" class="button" href="../download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Download Windows EXE</a>
         <p>Free · v1.0.1 · Requires FFmpeg</p>
+        <p id="download-count" data-label="Downloads: {count}" hidden></p>
         <a href="../download/v1.0.1/SHA256.txt">SHA-256</a>
       </div>
     </section>
