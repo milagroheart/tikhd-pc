@@ -4,7 +4,7 @@ Windows x64용 영상 도구입니다. Full HD 이하 MP4는 재인코딩 없이
 
 Free Windows x64 video tool that patches MP4 files at or below Full HD without re-encoding. [Download and setup](https://milagroheart.github.io/tikhd-pc/en/)
 
-- [Windows EXE](download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe)
-- [SHA-256](download/v1.0.1/SHA256.txt)
-- [변경 이력 / Release notes](download/v1.0.1/RELEASE-NOTES.txt)
-- [오픈소스 고지 / Third-party notices](download/v1.0.1/THIRD-PARTY-NOTICES.txt)
+- [Windows EXE](download/v1.0.2/TikHD-PC-1.0.2-win-x64.exe)
+- [SHA-256](download/v1.0.2/SHA256.txt)
+- [변경 이력 / Release notes](download/v1.0.2/RELEASE-NOTES.txt)
+- [오픈소스 고지 / Third-party notices](download/v1.0.2/THIRD-PARTY-NOTICES.txt)

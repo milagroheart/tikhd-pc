@@ -28,10 +28,10 @@
         <p>Patch MP4 files at or below Full HD without re-encoding. Videos above Full HD are converted to H.264 MP4 at 60 fps.</p>
       </div>
       <div class="download">
-        <a id="windows-download" class="button" href="../download/v1.0.1/TikHD-PC-1.0.1-win-x64.exe" download>Download Windows EXE</a>
-        <p>Free · v1.0.1 · Requires FFmpeg</p>
+        <a id="windows-download" class="button" href="../download/v1.0.2/TikHD-PC-1.0.2-win-x64.exe" download>Download Windows EXE</a>
+        <p>Free · v1.0.2 · Requires FFmpeg</p>
         <p id="download-count" data-label="Downloads: {count}" hidden></p>
-        <a href="../download/v1.0.1/SHA256.txt">SHA-256</a>
+        <a href="../download/v1.0.2/SHA256.txt">SHA-256</a>
       </div>
     </section>
 
@@ -75,6 +75,12 @@
       </ol>
     </section>
 
+    <section id="video-download" aria-labelledby="video-download-title">
+      <h2 id="video-download-title">Download YouTube and TikTok videos</h2>
+      <p>Open the <strong>Download video</strong> tab and paste a link to a public video you have permission to download. Choose a save folder and preferred quality, then click <strong>Download</strong> to save it as MP4. Click <strong>Use for conversion</strong> to open the file in the conversion tab.</p>
+      <p>The downloader is included in the app. Both tabs use the FFmpeg executable selected in the conversion tab.</p>
+    </section>
+
     <section aria-labelledby="hdr-title">
       <h2 id="hdr-title">HDR video</h2>
       <p>Patching MP4 files at or below Full HD preserves HDR and the original frame rate. Above Full HD, TikHD PC tone maps HDR10 (PQ) and HLG to BT.709 SDR during H.264 conversion.</p>
@@ -94,14 +100,14 @@
         <summary>Check in PowerShell</summary>
         <pre><code>&amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -encoders | Select-String 'libx264|libmp3lame'
 &amp; 'C:\ffmpeg\bin\ffmpeg.exe' -hide_banner -filters | Select-String 'zscale|tonemap|sidedata'
-Get-FileHash .\TikHD-PC-1.0.1-win-x64.exe -Algorithm SHA256</code></pre>
+Get-FileHash .\TikHD-PC-1.0.2-win-x64.exe -Algorithm SHA256</code></pre>
       </details>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <a href="../download/v1.0.1/RELEASE-NOTES.txt">Release notes</a>
-      <a href="../download/v1.0.1/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+      <a href="../download/v1.0.2/RELEASE-NOTES.txt">Release notes</a>
+      <a href="../download/v1.0.2/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     </div>
   </footer>
 </body>
